@@ -1,0 +1,62 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "displayName": "Base Configuration",
+      "description": "基础通用配置：指定编译器和 Qt 路径",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "/usr/local/Qt/6.10.3/gcc_64",
+        "Python3_ROOT_DIR": "/usr/bin/python3" 
+      }
+    },
+    {
+      "name": "tradeApp Debug",
+      "displayName": "Qt6 Debug (Linux)",
+      "description": "本地调试模式，包含库路径和 Python 环境",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "environment": {
+        "LD_LIBRARY_PATH": "/usr/local/Qt/6.10.3/gcc_64/lib:$LD_LIBRARY_PATH",
+        "QT_PLUGIN_PATH": "/usr/local/Qt/6.10.3/gcc_64/plugins",
+        "PYTHONPATH": "${sourceDir}/scripts" 
+      }
+    },
+    {
+      "name": "tradeApp Release",
+      "displayName": "Qt6 Release (Linux)",
+      "description": "发行模式，启用优化",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "environment": {
+        "LD_LIBRARY_PATH": "/usr/local/Qt/6.10.3/gcc_64/lib:$LD_LIBRARY_PATH"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "tradeApp Debug",
+      "configurePreset": "tradeApp Debug",
+      "jobs": 8
+    },
+
+    {
+      "name": "tradeApp Release",
+      "configurePreset": "tradeApp Release",
+      "jobs": 8
+    }
+  ]
+}

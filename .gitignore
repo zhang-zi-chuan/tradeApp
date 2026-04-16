@@ -1,0 +1,56 @@
+# ==========================================
+# 编译与构建产物 (Build Artifacts)
+# ==========================================
+build/
+dist/
+bin/
+lib/
+out/
+*.o
+*.a
+*.so
+*.exe
+*.dll
+
+# ==========================================
+# CMake 产生的中间文件
+# ==========================================
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+_deps/
+
+# ==========================================
+# IDE 与编辑器配置 (VS Code / Qt Creator)
+# ==========================================
+.vscode/
+.cmake/
+.qt-project/
+*.user
+*.sublime-project
+*.sublime-workspace
+.idea/
+
+# ==========================================
+# Python 相关
+# ==========================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+env/
+venv/
+.pytest_cache/
+
+# ==========================================
+# 系统与日志
+# ==========================================
+*.log
+.DS_Store
+Thumbs.db
